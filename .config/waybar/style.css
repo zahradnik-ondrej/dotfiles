@@ -1,0 +1,69 @@
+@import url("../gtk/palette.css");
+* {
+  font-family: "Hack Nerd Font", monospace;
+  font-size: 16px;
+  font-weight: bold;
+  min-height: 0;
+}
+
+window#waybar {
+  background: @bg;
+  color: @fg;
+}
+
+#pulseaudio, #mpris, #tray, #memory, #disk,
+#language, #custom-network, #clock, #battery, #custom-notification,
+#custom-power {
+  padding: 0 8px;
+  margin: 5px 2px;
+  border-radius: 8px;
+}
+
+#workspaces { margin-left: 4px; }
+#workspaces button {
+  padding: 0 9px;
+  margin: 5px 2px;
+  border-radius: 8px;
+  background: @bg;
+  color: @accent;
+}
+#workspaces button.empty  { color: @cyan; }
+#workspaces button.active { color: @teal; }
+#workspaces button.urgent { color: @red; }
+#workspaces button:hover  { background: @bg_alt; color: @olive; }
+
+#pulseaudio.microphone               { color: @yellow; }
+#pulseaudio.microphone.source-muted  { color: @red; }
+#mpris                               { color: @orange; }
+#mpris.paused                        { color: @mauve; }
+#pulseaudio.speaker                  { color: @yellow; }
+#pulseaudio.speaker.muted            { color: @red; }
+#memory                              { color: @grey; }
+#disk                                { color: @grey; }
+#language                            { color: @olive; }
+#custom-network                      { color: @teal; }
+#custom-network.disconnected         { color: @red; }
+#custom-network.noping               { color: @orange; }
+#clock                               { color: @accent; }
+#battery                             { color: @fg; }
+#battery.warning                     { color: @orange; }
+#battery.critical:not(.charging)     { background: @red; color: @bg; padding: 0 13px; }
+#battery.charging                    { color: @olive; }
+/* proportional font: icon-only buttons center properly */
+#custom-notification, #custom-power  { font-family: "Hack Nerd Font Propo"; }
+#custom-notification                 { color: @grey; padding: 0 13px; }
+#custom-notification.notification,
+#custom-notification.dnd-notification,
+#custom-notification.inhibited-notification,
+#custom-notification.dnd-inhibited-notification { background: @yellow; color: @bg; padding: 0 13px; }
+#custom-power                        { background: @red; color: @bg; padding: 0 13px; margin-right: 6px; }
+
+#tray > .needs-attention { background: @yellow; border-radius: 8px; }
+#tray menu { background: @bg; color: @accent; }
+
+tooltip {
+  background: @bg;
+  border: 1px solid @accent;
+  border-radius: 6px;
+}
+tooltip label { color: @accent; }

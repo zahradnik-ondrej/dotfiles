@@ -1,0 +1,222 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "defs": {
+    "bg": "#2E222F",
+    "bg1": "#3E3546",
+    "bg2": "#4E4258",
+    "bg3": "#625565",
+    "fg": "#AB947A",
+    "fgBright": "#D4BC9A",
+    "muted": "#8B7A88",
+    "gold": "#F9C22B",
+    "teal": "#0B8A8F",
+    "tealBright": "#2EB8BD",
+    "green": "#A2A947",
+    "magenta": "#A24B6F",
+    "magentaBright": "#C66F93",
+    "red": "#B33831",
+    "rose": "#966C6C"
+  },
+  "theme": {
+    "primary": {
+      "dark": "tealBright",
+      "light": "tealBright"
+    },
+    "secondary": {
+      "dark": "magentaBright",
+      "light": "magentaBright"
+    },
+    "accent": {
+      "dark": "green",
+      "light": "green"
+    },
+    "error": {
+      "dark": "red",
+      "light": "red"
+    },
+    "warning": {
+      "dark": "gold",
+      "light": "gold"
+    },
+    "success": {
+      "dark": "green",
+      "light": "green"
+    },
+    "info": {
+      "dark": "tealBright",
+      "light": "tealBright"
+    },
+    "text": {
+      "dark": "gold",
+      "light": "gold"
+    },
+    "textMuted": {
+      "dark": "muted",
+      "light": "muted"
+    },
+    "background": {
+      "dark": "none",
+      "light": "none"
+    },
+    "backgroundPanel": {
+      "dark": "bg1",
+      "light": "bg1"
+    },
+    "backgroundElement": {
+      "dark": "bg2",
+      "light": "bg2"
+    },
+    "border": {
+      "dark": "bg3",
+      "light": "bg3"
+    },
+    "borderActive": {
+      "dark": "fg",
+      "light": "fg"
+    },
+    "borderSubtle": {
+      "dark": "bg2",
+      "light": "bg2"
+    },
+    "diffAdded": {
+      "dark": "green",
+      "light": "green"
+    },
+    "diffRemoved": {
+      "dark": "red",
+      "light": "red"
+    },
+    "diffContext": {
+      "dark": "muted",
+      "light": "muted"
+    },
+    "diffHunkHeader": {
+      "dark": "teal",
+      "light": "teal"
+    },
+    "diffHighlightAdded": {
+      "dark": "green",
+      "light": "green"
+    },
+    "diffHighlightRemoved": {
+      "dark": "rose",
+      "light": "rose"
+    },
+    "diffAddedBg": {
+      "dark": "#3A3A2C",
+      "light": "#3A3A2C"
+    },
+    "diffRemovedBg": {
+      "dark": "#432A2E",
+      "light": "#432A2E"
+    },
+    "diffContextBg": {
+      "dark": "bg1",
+      "light": "bg1"
+    },
+    "diffLineNumber": {
+      "dark": "muted",
+      "light": "muted"
+    },
+    "diffAddedLineNumberBg": {
+      "dark": "#3A3A2C",
+      "light": "#3A3A2C"
+    },
+    "diffRemovedLineNumberBg": {
+      "dark": "#432A2E",
+      "light": "#432A2E"
+    },
+    "markdownText": {
+      "dark": "fg",
+      "light": "fg"
+    },
+    "markdownHeading": {
+      "dark": "magentaBright",
+      "light": "magentaBright"
+    },
+    "markdownLink": {
+      "dark": "tealBright",
+      "light": "tealBright"
+    },
+    "markdownLinkText": {
+      "dark": "tealBright",
+      "light": "tealBright"
+    },
+    "markdownCode": {
+      "dark": "green",
+      "light": "green"
+    },
+    "markdownBlockQuote": {
+      "dark": "muted",
+      "light": "muted"
+    },
+    "markdownEmph": {
+      "dark": "rose",
+      "light": "rose"
+    },
+    "markdownStrong": {
+      "dark": "fgBright",
+      "light": "fgBright"
+    },
+    "markdownHorizontalRule": {
+      "dark": "bg3",
+      "light": "bg3"
+    },
+    "markdownListItem": {
+      "dark": "magentaBright",
+      "light": "magentaBright"
+    },
+    "markdownListEnumeration": {
+      "dark": "magentaBright",
+      "light": "magentaBright"
+    },
+    "markdownImage": {
+      "dark": "tealBright",
+      "light": "tealBright"
+    },
+    "markdownImageText": {
+      "dark": "tealBright",
+      "light": "tealBright"
+    },
+    "markdownCodeBlock": {
+      "dark": "fg",
+      "light": "fg"
+    },
+    "syntaxComment": {
+      "dark": "muted",
+      "light": "muted"
+    },
+    "syntaxKeyword": {
+      "dark": "magentaBright",
+      "light": "magentaBright"
+    },
+    "syntaxFunction": {
+      "dark": "tealBright",
+      "light": "tealBright"
+    },
+    "syntaxVariable": {
+      "dark": "fg",
+      "light": "fg"
+    },
+    "syntaxString": {
+      "dark": "green",
+      "light": "green"
+    },
+    "syntaxNumber": {
+      "dark": "gold",
+      "light": "gold"
+    },
+    "syntaxType": {
+      "dark": "rose",
+      "light": "rose"
+    },
+    "syntaxOperator": {
+      "dark": "fgBright",
+      "light": "fgBright"
+    },
+    "syntaxPunctuation": {
+      "dark": "muted",
+      "light": "muted"
+    }
+  }
+}

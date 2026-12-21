@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Local llama-server on 127.0.0.1:8080 (oc tunnels it over SSH on machines without the GPU).
+  "providers": {
+    "local": {
+      // Empty name hides the provider label in the footer.
+      "name": "",
+      "env": ["LOCAL_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://127.0.0.1:8080/v1" },
+      "models": {
+        "qwen3.6-35b-a3b": {
+          "name": "Qwen3.6 35B-A3B (official)",
+          "capabilities": { "tools": true },
+          "limit": { "context": 131072, "output": 16384 }
+        }
+      }
+    }
+  },
+  "model": "local/qwen3.6-35b-a3b",
+  // Agent label colours in the footer (Waybar memory/disk grey).
+  "agents": {
+    "build": { "color": "#7F708A" },
+    "plan": { "color": "#7F708A" }
+  },
+  // Web search through a private SearXNG on 127.0.0.1:8888 (tunnelled like 8080) instead of external providers.
+  "websearch": false,
+  "mcp": {
+    "servers": {
+      "searxng": {
+        "type": "local",
+        "command": ["npx", "-y", "mcp-searxng@2.15.0"],
+        "environment": { "SEARXNG_URL": "http://127.0.0.1:8888" },
+        "codemode": false
+      }
+    }
+  },
+  // No sandbox and no permission prompts.
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 44,
+  "spacing": 0,
+
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": ["pulseaudio#microphone", "pulseaudio#speaker"],
+  "modules-right": [
+    "tray", "memory", "disk", "disk#data", "hyprland/language",
+    "custom/network", "clock", "battery", "custom/notification", "custom/power"
+  ],
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "sort-by": "number",
+    "all-outputs": false,
+    "tooltip": false
+  },
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": " <span size='50%'> </span>{volume}%",
+    "format-source-muted": " <span size='50%'> </span>muted",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-",
+    "tooltip-format": "{source_desc}"
+  },
+
+  "mpris": {
+    "format": "{player_icon} <span size='50%'> </span>{dynamic}",
+    "format-paused": "{status_icon} <span size='50%'> </span><i>{dynamic}</i>",
+    "dynamic-order": ["title", "artist"],
+    "dynamic-len": 40,
+    "player-icons": { "default": "" },
+    "status-icons": { "paused": "" },
+    "tooltip-format": "{title}\n{artist}\n{album}"
+  },
+
+  "pulseaudio#speaker": {
+    "format": "{icon} <span size='50%'> </span>{volume}%",
+    "format-icons": ["", "", ""],
+    "format-muted": "<span size='111%'>󰖁</span> <span size='50%'> </span>muted",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+    "tooltip-format": "{desc}"
+  },
+
+  "tray": { "spacing": 10, "icon-size": 18 },
+
+  "memory": {
+    "interval": 5,
+    "format": " <span size='50%'> </span>{percentage}%",
+    "tooltip-format": "{used:0.1f}G used of {total:0.1f}G"
+  },
+  "disk": {
+    "interval": 60,
+    "paths": ["/"],
+    "format": "󰋊 <span size='50%'> </span>{percentage_used}%",
+    "tooltip-format": "{used} used of {total} on {path}"
+  },
+  "disk#data": {
+    "interval": 60,
+    "paths": ["/data"],
+    "format": "󰆼 <span size='50%'> </span>{percentage_used}%",
+    "tooltip-format": "{used} used of {total} on {path}"
+  },
+
+  "hyprland/language": {
+    "format": " <span size='50%'> </span>{}",
+    "format-en": "US",
+    "format-cs": "CZ",
+    "on-click": "hyprctl switchxkblayout all next"
+  },
+
+  "custom/network": {
+    "exec": "waybar-network",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "iface=$(ip route show default | awk 'NR==1{print $5}'); [ -d /sys/class/net/$iface/wireless ] && panel=wifi || panel=network; env XDG_CURRENT_DESKTOP=GNOME gnome-control-center $panel"
+  },
+
+  "battery": {
+    "interval": 30,
+    "states": { "warning": 30, "critical": 15 },
+    "format": "{icon} <span size='50%'> </span>{capacity}%",
+    "format-charging": " <span size='50%'> </span>{capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "{timeTo}"
+  },
+
+  "clock": {
+    "locale": "en_US.UTF-8",
+    "interval": 1,
+    "format": " <span size='50%'> </span>{:%H:%M:%S [%d.%m.]}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "on-scroll": 1,
+      "format": { "today": "<b><u>{}</u></b>" }
+    }
+  },
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "",
+      "dnd-notification": "",
+      "inhibited-notification": "",
+      "dnd-inhibited-notification": "",
+      "none": "",
+      "dnd-none": "",
+      "inhibited-none": "",
+      "dnd-inhibited-none": ""
+    },
+    "return-type": "json",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  "custom/power": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "nwg-bar -p top -f -a end -mt 6 -mr 6"
+  }
+}
