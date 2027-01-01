@@ -1,0 +1,14 @@
+{
+  "theme": {
+    "name": "resurrect64",
+    "mode": "dark"
+  },
+  "mini": {
+    "thinking": "hide",
+    "tools": "hide",
+    "shell_output": "show",
+    "turn_summary": "hide",
+    "footer": "show",
+    "splash": "hide"
+  }
+}

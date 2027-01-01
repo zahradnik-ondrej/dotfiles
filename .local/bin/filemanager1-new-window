@@ -1,0 +1,76 @@
+#!/usr/bin/python
+"""Answer org.freedesktop.FileManager1 calls ("Show in folder") by opening a new Nautilus window.
+
+Nautilus itself opens them as tabs in an existing window and has no setting for it.
+"""
+import gi
+
+gi.require_version("Gio", "2.0")
+from gi.repository import Gio, GLib
+
+NAME = "org.freedesktop.FileManager1"
+PATH = "/org/freedesktop/FileManager1"
+XML = f"""<node><interface name="{NAME}">
+<method name="ShowFolders"><arg type="as" name="URIs" direction="in"/><arg type="s" name="StartupId" direction="in"/></method>
+<method name="ShowItems"><arg type="as" name="URIs" direction="in"/><arg type="s" name="StartupId" direction="in"/></method>
+<method name="ShowItemProperties"><arg type="as" name="URIs" direction="in"/><arg type="s" name="StartupId" direction="in"/></method>
+</interface></node>"""
+
+
+def nautilus(bus, path, interface, method, args):
+    bus.call_sync("org.gnome.Nautilus", path, interface, method, args, None,
+                  Gio.DBusCallFlags.NONE, 20000, None)
+
+
+def new_window(bus, uri, token):
+    platform = {}
+    if token:
+        platform = {"desktop-startup-id": GLib.Variant("s", token),
+                    "activation-token": GLib.Variant("s", token)}
+    nautilus(bus, "/org/gnome/Nautilus", "org.gtk.Application", "Open",
+             GLib.Variant("(assa{sv})", ([uri], "new-window", platform)))
+
+
+def forward(bus, method, uris, token):
+    nautilus(bus, PATH, NAME, method, GLib.Variant("(ass)", (uris, token)))
+
+
+def show_items(bus, uris, token):
+    seen = set()
+    for uri in uris:
+        item = Gio.File.new_for_uri(uri)
+        parent = item.get_parent()
+        folder = parent.get_uri() if parent else uri
+        if folder in seen:
+            continue
+        seen.add(folder)
+        is_dir = item.query_file_type(Gio.FileQueryInfoFlags.NONE, None) == Gio.FileType.DIRECTORY
+        if parent and is_dir:
+            # Opening a folder's own URI would enter it, so open its parent and select it there
+            new_window(bus, folder, token)
+            forward(bus, "ShowItems", [uri], token)
+        else:
+            new_window(bus, uri, token)
+
+
+def on_call(bus, sender, path, interface, method, params, invocation):
+    uris, token = params.unpack()
+    try:
+        if method == "ShowFolders":
+            for uri in uris:
+                new_window(bus, uri, token)
+        elif method == "ShowItems":
+            show_items(bus, uris, token)
+        else:
+            forward(bus, method, uris, token)
+        invocation.return_value(None)
+    except GLib.Error as e:
+        invocation.return_dbus_error("org.freedesktop.DBus.Error.Failed", e.message)
+
+
+loop = GLib.MainLoop()
+info = Gio.DBusNodeInfo.new_for_xml(XML).interfaces[0]
+Gio.bus_own_name(Gio.BusType.SESSION, NAME, Gio.BusNameOwnerFlags.NONE,
+                 lambda bus, name: bus.register_object(PATH, info, on_call, None, None),
+                 None, lambda bus, name: None if bus else loop.quit())
+loop.run()

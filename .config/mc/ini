@@ -1,0 +1,7 @@
+[Midnight-Commander]
+auto_save_setup=false
+use_internal_edit=false
+editor_return_does_auto_indent=false
+editor_group_undo=true
+editor_state_full_filename=true
+skin=gruvbox

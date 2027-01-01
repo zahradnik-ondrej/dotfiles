@@ -1,0 +1,12 @@
+[Unit]
+Description=Open "Show in folder" requests in a new Nautilus window
+PartOf=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.FileManager1
+ExecStart=%h/.local/bin/filemanager1-new-window
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

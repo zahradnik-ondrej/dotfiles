@@ -1,0 +1,13 @@
+#!/bin/sh
+# Thunderbird on Linux has no tray, so it runs in a hidden window (see hyprland.lua).
+# Starting it again brings that window to the current workspace.
+if [ $# -eq 0 ]; then
+    addr=$(hyprctl clients -j 2>/dev/null | jq -r 'first(.[] | select(.class == "org.mozilla.Thunderbird" and .workspace.name == "special:mail") | .address) // empty')
+    if [ -n "$addr" ]; then
+        ws=$(hyprctl activeworkspace -j | jq -r .id)
+        hyprctl dispatch "hl.dsp.window.move({ workspace = $ws, window = \"address:$addr\" })" >/dev/null
+        hyprctl dispatch "hl.dsp.focus({ window = \"address:$addr\" })" >/dev/null
+        exit 0
+    fi
+fi
+exec /usr/bin/thunderbird "$@"
